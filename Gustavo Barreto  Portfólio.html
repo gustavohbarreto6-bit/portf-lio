@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Portfólio de Gustavo Barreto, estudante de Análise e Desenvolvimento de Sistemas.">
+  <title>Gustavo Barreto — Portfólio</title>
+  <link rel="stylesheet" href="style.css">
+
+  
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#">GB.</a>
+      <div class="nav-links">
+        <a href="#projetos">Projetos</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema" title="Alternar tema">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">Desenvolvimento · São Paulo</p>
+          <h1 id="intro-title">Gustavo Barreto</h1>
+          <p class="lead">
+            Estudante de Análise e Desenvolvimento de Sistemas, em busca da primeira oportunidade na área de tecnologia.
+            Transformo ideias em sistemas e sites funcionais.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+            <a class="button" href="https://github.com/gustavohbarreto6-bit" target="_blank" rel="noopener noreferrer">
+              GitHub <span aria-hidden="true">↗</span> </a>
+              <a class = "button" href = "https://www.linkedin.com/in/gustavo-barreto-913b40403" target="_blank" rel="noopener noreferrer">
+                LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="projetos" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Projetos em destaque</h2>
+          <p>Selecione para visualizar o site.</p>
+        </div>
+        <div class="project-grid" id="projectGrid"></div>
+      </section>
+
+      <section id="tecnologias" aria-labelledby="tech-title">
+        <div class="skills-panel">
+          <div>
+            <h2 id="tech-title">Tecnologias</h2>
+            <p>Ferramentas usadas nos estudos e projetos.</p>
+          </div>
+          <div class="skills" aria-label="Lista de tecnologias">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">PHP</span>
+            <span class="chip">Python</span>
+            <span class="chip">Java</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Express.js</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">SQLite</span>
+            <span class="chip">APIs REST</span>
+            <span class="chip">Git e GitHub</span>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 Gustavo Barreto</span>
+        <span>São Paulo, Brasil</span>
+      </footer>
+    </div>
+  </main>
+
+  <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="viewer-bar">
+      <strong id="viewerTitle"></strong>
+      <a id="viewerOpen" href="#" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
+      <button id="viewerClose" type="button" aria-label="Fechar prévia">Fechar ✕</button>
+    </div>
+    <iframe id="frame" title="Prévia do projeto"></iframe>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    var PROJECTS = [
+      {
+        title: "Nexly",
+        description: "Plataforma web de gestão para pequenos negócios, com agenda, controle de clientes e estoque, verificação de conflitos e PDV integrado.",
+        tags: ["Next.js", "Agenda", "Estoque", "PDV"],
+        url: "https://nexly-web.vercel.app"
+      },
+      {
+        title: "Orla",
+        description: "Loja virtual de moda masculina com coleção editorial, combinações de look, cupons de desconto e frete grátis acima de R$ 499.",
+        tags: ["E-commerce", "Moda"],
+        url: "https://orla-djc2vap8.manus.space"
+      },
+      {
+        title: "GB Cortes",
+        description: "Site institucional de barbearia com apresentação dos serviços e agendamento presencial ou no conforto de casa.",
+        tags: ["Barbearia", "Agendamento"],
+        url: "https://gbcortes-8vyfc9vw.manus.space"
+      },
+      {
+        title: "Cti- escuta",
+        description: "Sistema de monitoramento de escuta telefônica para órgãos de segurança pública, com registro de ligações e relatórios detalhados.",
+        tags: ["Sistema", "Monitoramento"],
+        url: "https://cti-escuta-proxy.vercel.app/"
+      },
+      {
+        title: "novembro Azul",
+        description: "Campanha de conscientização sobre a saúde do homem, com informações sobre prevenção e cuidados médicos.",
+        tags: ["Campanha", "Saúde"],
+        url: "https://gustavohbarreto6-bit.github.io/novembro_azul/"
+      }
+    ];
+
+    var projectGrid = document.getElementById("projectGrid");
+    var viewer = document.getElementById("viewer");
+    var frame = document.getElementById("frame");
+    var toast = document.getElementById("toast");
+    var toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.style.display = "none";
+      }, 2600);
+    }
+
+    function openProject(project) {
+      if (!project.url) {
+        showToast("O link deste projeto estará disponível em breve.");
+        return;
+      }
+
+      document.getElementById("viewerTitle").textContent = project.title;
+      document.getElementById("viewerOpen").href = project.url;
+      frame.src = project.url;
+      viewer.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProject() {
+      viewer.classList.remove("open");
+      frame.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+
+    PROJECTS.forEach(function (project, index) {
+      var card = document.createElement("article");
+      card.className = "project-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", "Visualizar " + project.title);
+
+      var number = document.createElement("span");
+      number.className = "project-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+
+      var title = document.createElement("h3");
+      title.textContent = project.title;
+
+      var description = document.createElement("p");
+      description.textContent = project.description;
+
+      var chips = document.createElement("div");
+      chips.className = "chips";
+
+      project.tags.forEach(function (tag) {
+        var chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = tag;
+        chips.appendChild(chip);
+      });
+
+      var link = document.createElement("span");
+      link.className = "project-link";
+      link.textContent = "Ver projeto ↗";
+
+      card.append(number, title, description, chips, link);
+
+      card.addEventListener("click", function () {
+        openProject(project);
+      });
+
+      card.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openProject(project);
+        }
+      });
+
+      projectGrid.appendChild(card);
+    });
+
+    document.getElementById("viewerClose").addEventListener("click", closeProject);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && viewer.classList.contains("open")) {
+        closeProject();
+      }
+    });
+
+    var themeToggle = document.getElementById("themeToggle");
+    var savedTheme = localStorage.getItem("portfolio-theme");
+    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("portfolio-theme", theme);
+      themeToggle.setAttribute("aria-label", theme === "dark" ? "Usar tema claro" : "Usar tema escuro");
+    }
+
+    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", function () {
+      var currentTheme = document.documentElement.dataset.theme;
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>
